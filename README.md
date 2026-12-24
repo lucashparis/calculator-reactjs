@@ -1,70 +1,69 @@
-# Getting Started with Create React App
+# React Calculator
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A basic calculator web app, built to study the official [React documentation](https://react.dev/).
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- Addition, subtraction, multiplication and division.
+- Chained operations, evaluated from left to right in the order you type them (no operator precedence).
+- Decimal input.
+- `AC` to reset the calculator.
 
-### `npm start`
+## Stack
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- React 18
+- Create React App (`react-scripts` 5)
+- Plain CSS, with CSS Grid for the keypad
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## How it works
 
-### `npm test`
+`Calculator` is a class component that holds all the state: the value on the display, the two operands, the pending operation and which operand is being typed.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+`Display` and `Button` are function components driven only by props. `Button` takes a label, a click handler and flags that change its colour or the number of grid columns it spans.
 
-### `npm run build`
+Choosing a second operation, or `=`, computes the pending one with `eval` over the two operands.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+What it practises: components and composition, props, state with `setState`, event handling and method binding.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Folder structure
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```
+src/
+  components/   Button and Display
+  main/         Calculator (state and logic)
+  index.js      entry point
+```
 
-### `npm run eject`
+`App.js`, `App.test.js` and `logo.svg` are leftovers from the Create React App template and are not used by the calculator.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Running locally
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+You need Node.js and npm. Tested with Node.js 24.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+```bash
+npm ci
+npm start
+```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+The app runs at http://localhost:3000. It needs no environment variables.
 
-## Learn More
+## Checks
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```bash
+npm test
+npm run build
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+The only test covers the template's `App.js`; the calculator itself has no tests.
 
-### Code Splitting
+## Known issues
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+- Pressing `.` right after a result, or after chaining a second operation, throws an error.
+- Typing a digit after `=` appends it to the result instead of starting a new number.
+- Dividing by zero shows `Infinity`.
 
-### Analyzing the Bundle Size
+## License
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+[MIT](LICENSE).
 
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+The React logo files in `src/` and `public/` come from the Create React App template and are not covered by this license. This project is not affiliated with Meta or the React team.
