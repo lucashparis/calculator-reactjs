@@ -54,12 +54,10 @@ npm test
 npm run build
 ```
 
-The only test covers the template's `App.js`; the calculator itself has no tests.
+`src/main/Calculator.test.js` covers decimal input, chained operations and typing after a result. `App.test.js` only covers the template's `App.js`.
 
 ## Known issues
 
-- Pressing `.` right after a result, or after chaining a second operation, throws an error.
-- Typing a digit after `=` appends it to the result instead of starting a new number.
 - Dividing by zero shows `Infinity`.
 
 ## License

@@ -42,33 +42,32 @@ export default class Calculator extends Component{
             }
             values[1] = 0
 
-            this.setState({displayValue: values[0],
+            this.setState({displayValue: String(values[0]),
                 operation: equals ? null : operation,
                 current: equals ? 0 : 1,
-                clearDisplay: !equals,
+                clearDisplay: true,
                 values    
             })
         }
     }
 
     addDigit(n){
-        if (n === '.' && this.state.displayValue.includes('.')) {
+        if (n === '.' && !this.state.clearDisplay && this.state.displayValue.includes('.')) {
             return;
         }
 
         const clearDisplay = this.state.displayValue === '0' || this.state.clearDisplay;
         const currentValue = clearDisplay ? '' : this.state.displayValue;
-        const displayValue = currentValue + n;
+        const digit = currentValue === '' && n === '.' ? '0.' : n;
+        const displayValue = currentValue + digit;
         this.setState({displayValue, clearDisplay: false});
 
-        if (n !== '.') {    
-            const i = this.state.current;
-            const newValue = parseFloat(displayValue);
-            const values = [...this.state.values]
-            values[i] = newValue;
-            this.setState({ values });  
-            console.log('values:', values);    
-        }
+        const i = this.state.current;
+        const newValue = parseFloat(displayValue);
+        const values = [...this.state.values]
+        values[i] = newValue;
+        this.setState({ values });
+        console.log('values:', values);
     }
 
     render(){
