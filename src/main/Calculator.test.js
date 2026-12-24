@@ -36,3 +36,13 @@ test.each([
 ])('keeps working: %s shows %s', (keys, expected) => {
     expect(press(keys)).toBe(expected);
 });
+
+test.each([
+    ['1 + 2 = = 4 + 1 =', '5'],
+    ['1 + 2 = = + 4 =', '7'],
+    ['= 4 + 1 =', '5'],
+    ['5 = + 2 =', '7'],
+    ['5 = 3', '3'],
+])('equals with no pending operation changes nothing: %s shows %s', (keys, expected) => {
+    expect(press(keys)).toBe(expected);
+});

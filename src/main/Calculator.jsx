@@ -27,6 +27,11 @@ export default class Calculator extends Component{
     }
 
     setOperation(operation){
+        if (operation === '=' && this.state.current === 0) {
+            this.setState({ clearDisplay: true });
+            return;
+        }
+
         if (this.state.current === 0) {
             this.setState({ operation, current:1, clearDisplay: true });
         } else {
